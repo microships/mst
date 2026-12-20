@@ -3,7 +3,7 @@ format = 1
 [document]
 key = "mst"
 title = "Microship Types"
-edition = "0.1.0"
+edition = "0.2.0"
 phase = "Distribution"
 source = "msd/intro.md"
 github = "https://github.com/microships/mst"

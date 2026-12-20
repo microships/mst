@@ -1,6 +1,6 @@
 # Microship Types
 
-MST 0.1.0 · Distribution · MSA 0.4.0 package index 1
+MST 0.2.0 · Distribution · MSA 0.4.0 package index 1
 
 Copyright © 2026 Lucas Nicolás Masiero. All rights reserved.
 
@@ -17,15 +17,15 @@ M 1 1 - users - 1.0.0
 └────────────────── class
 ~~~
 
-Write the identifier without spaces as `csx-<name>-<version>`. Preserve the case and spelling of both values in `schema.json`. For example, `X23-pricing-engine-2.0.0` describes a custom component with a medium Core and high structural complexity. Read the structured fields when a name or version contains hyphens.
+Write the identifier without spaces as `csc-<name>-<version>` (class, size, complexity). Preserve the case and spelling of both values in `schema.json`. For example, `X23-pricing-engine-2.0.0` describes a custom component with a medium Core and high structural complexity. Read the structured fields when a name or version contains hyphens.
 
 | Field | Who decides | Values |
 | --- | --- | --- |
-| `c` | The author | `M` standard, designed for reuse. `X` custom, designed for a specific integration. |
-| `s` | MST size rule | `1` small, `2` medium, `3` large |
-| `x` | MST complexity rule | `1` simple, `2` medium, `3` complex |
+| First `c` | The author | `M` standard, designed for reuse. `X` custom, designed for a specific integration. |
+| Middle `s` | MST size rule | `1` small, `2` medium, `3` large |
+| Last `c` | MST complexity rule | `1` simple, `2` medium, `3` complex |
 
-The author must declare one class. Both classes can be public or private. A tag conveys neither a license nor a claim of MSP conformance. Distribution does not imply publishing to a service or creating a Git tag.
+Read `name` and `version` directly from `packing/schema.json`. The directory, repository and Git tags do not determine component identity. The author must declare one class. Both classes can be public or private. A tag conveys neither a license nor a claim of MSP conformance. Distribution does not imply publishing to a service or creating a Git tag.
 
 ## 2. Measure the Core
 
@@ -35,7 +35,7 @@ $$
 0 \leq e \leq n(n-1)
 $$
 
-Both inputs must be nonnegative integers. Use the following thresholds for MST 0.1.0. Future editions can define different thresholds. Store the edition with every result.
+Both inputs must be nonnegative integers. Use the following thresholds for MST 0.2.0. Future editions can define different thresholds. Store the edition with every result.
 
 | Grade | Size by component count | Complexity by directed connections |
 | --- | --- | --- |
@@ -52,16 +52,32 @@ For nonempty circuits, complexity measures the mean number of distinct outgoing 
 1. Open the portable `packing/` directory. Read its `schema.json`, check schema version 1 and format 3, then locate the packaged measurements, circuit, report, presentation, cover and C, D and F diagrams.
 2. Validate the component identity and assets. The name follows MSA identifiers. This profile accepts three numeric version components separated by dots with an optional leading `v` and an optional suffix starting with `-` or `+`. Each indexed path must point to a nonempty regular file within the package. Reject links and outside paths.
 3. Require the MSN pair and directed counts. If the design is absent, or the direction of initiation is ambiguous, correct the source and repack. Never substitute zero for an unavailable measure.
-4. Combine the declared class with the two scores and identity. Write a separate `packing/mst.json` after validation. Preserve the original index and assets. The Assembly and Distribution operations can run on separate machines.
+4. Combine the declared class with the two scores and identity. Generate `packing/portrait.svg`, then write `packing/mst.json` after validation. Preserve the original index and assets. The Assembly and Distribution operations can run on separate machines.
 5. Verify the record before distribution. Recompute all fields and compare each asset fingerprint. When an input changes, review and classify the new package.
 
 ### Record format
 
-The record contains `mst` (edition), `tag`, `class`, `name` and `version` as strings. It records `components`, `connections`, `size` and `complexity` as integers. The `sha256` object maps `schema.json` and every distinct indexed asset path to the lowercase hexadecimal SHA-256 of its exact bytes. Exclude `mst.json` itself and unindexed files. These fingerprints detect changes. They do not authenticate an author.
+The record contains `mst` (edition), `tag`, `class`, `name`, `version` and `portrait` as strings. The value of `portrait` is the relative path `portrait.svg`. It records `components`, `connections`, `size` and `complexity` as integers. The `sha256` object maps `schema.json`, every distinct indexed MSA asset path and `portrait.svg` to the lowercase hexadecimal SHA-256 of its exact bytes. Exclude `mst.json` itself and unindexed files. These fingerprints detect changes. They do not authenticate an author.
+
+## 4. Distribution portrait
+
+The portrait is a square (1:1), standalone SVG depicting a microchip. Show the declared class, the component name and the complete distribution tag as legible text. Preserve identifier spelling and case. Include an accessible title. Embed the artwork without scripts, network requests or external assets. Package pins in this illustration are decorative. Read the schematic for the actual I/O pins.
+
+| Reader | Field | Asset |
+| --- | --- | --- |
+| Catalog card | `mst.json` → `portrait` | `portrait.svg` |
+| Assembly overview | `schema.json` → `cover` | `cover.svg` |
+| Circuitry view | `schema.json` → `circuitry-cover` | `msn_design.svg` |
+
+Keep the MSA index and its files byte-for-byte intact. Generate the same output for unchanged inputs with the same renderer. Verify the portrait fingerprint alongside the other assets. Protect unrelated files with the same name.
+
+### Compatibility
+
+Edition 0.1.0 used the shorthand `csx` for the same three positions. The tag bytes and grading thresholds are unchanged. A reader can verify historical 0.1.0 records without a portrait. Reclassifying a verified historical package with the same class adds the portrait and updates the edition.
 
 ### Example
 
-For Users, $n=5$ and $e=3$. The scores are $s=1$ and $x=1$. Changing only the class changes `M11-users-1.0.0` to `X11-users-1.0.0`.
+For Users, $n=5$ and $e=3$. Size and complexity both score 1. Changing only the class changes `M11-users-1.0.0` to `X11-users-1.0.0`.
 
 ~~~sh
 mua packing run
@@ -70,4 +86,4 @@ mut tag --class M
 mut verify
 ~~~
 
-The first operation belongs to Assembly. The remaining three need only the portable package. A catalog can read `mst.json` for the classification and `schema.json` for its presentation and circuit.
+The first operation belongs to Assembly. The remaining three need only the portable package. A catalog can read `mst.json` for the classification and portrait and `schema.json` for the presentation and circuit.
