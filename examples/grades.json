@@ -1,0 +1,12 @@
+[
+  {"components":0,  "connections":0,  "size":1, "complexity":1},
+  {"components":5,  "connections":3,  "size":1, "complexity":1},
+  {"components":10, "connections":10, "size":1, "complexity":1},
+  {"components":10, "connections":11, "size":1, "complexity":2},
+  {"components":10, "connections":20, "size":1, "complexity":2},
+  {"components":10, "connections":21, "size":1, "complexity":3},
+  {"components":11, "connections":0,  "size":2, "complexity":1},
+  {"components":30, "connections":60, "size":2, "complexity":2},
+  {"components":31, "connections":62, "size":3, "complexity":2},
+  {"components":31, "connections":63, "size":3, "complexity":3}
+]
